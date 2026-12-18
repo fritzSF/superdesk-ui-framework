@@ -552,6 +552,25 @@
     }
 }
 
+// A panel holding an editor is a page of its own, not a floating card.
+// Kept after the inset rule above, which has the same specificity.
+.side-panel__container:has(.sd-editor-grid) {
+    padding: 0;
+
+    > .side-panel {
+        border-radius: 0;
+    }
+
+    // without the inset, a line marks the edge facing the main content
+    &.side-panel__container--right > .side-panel {
+        border-inline-start: 2px solid var(--color-line-light);
+    }
+
+    &.side-panel__container--left > .side-panel {
+        border-inline-end: 2px solid var(--color-line-light);
+    }
+}
+
 .side-panel__container.panel-open,
 .side-panel__container.panel-open,
 .panel-open .side-panel__container,
