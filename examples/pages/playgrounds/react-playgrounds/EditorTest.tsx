@@ -139,59 +139,84 @@ export class EditorTest extends React.Component<IProps, IState> {
             <Layout.AuthoringFrame
                 theme={this.state.theme}
                 header={
-                    <SubNav>
-                        <ButtonGroup align="end">
-                            <Button
-                                text="Open pinned"
-                                style="hollow"
-                                onClick={() => this.setState({rightPanelOpen: !this.state.rightPanelOpen})}
-                            />
-                            <Divider size="mini" />
-                            <ButtonGroup subgroup={true} spaces="no-space">
-                                <Dropdown
-                                    items={[
-                                        {
-                                            type: 'group',
-                                            label: 'Chose a theme',
-                                            items: [
-                                                'divider',
-                                                {label: 'Light', onSelect: () => this.handleTheme('light-ui')},
-                                                {label: 'Dark', onSelect: () => this.handleTheme('dark-ui')},
-                                            ],
-                                        },
-                                    ]}
-                                >
-                                    <NavButton type="default" icon="adjust" onClick={() => false} />
-                                </Dropdown>
-                                <Tooltip text="Minimize" flow="left">
-                                    <NavButton
-                                        type="default"
-                                        icon="minimize"
-                                        iconSize="big"
-                                        text="Minimize"
-                                        onClick={() => false}
-                                    />
-                                </Tooltip>
-                                <Tooltip text="More actions" flow="left">
-                                    <NavButton
-                                        type="default"
-                                        icon="dots-vertical"
-                                        text="More actions"
-                                        onClick={() => false}
-                                    />
-                                </Tooltip>
-                                <Tooltip text="Send to / Publish" flow="left">
-                                    <NavButton
-                                        type="highlight"
-                                        icon="send-to"
-                                        iconSize="big"
-                                        text="Send to / Publish"
-                                        onClick={() => false}
-                                    />
-                                </Tooltip>
+                    <React.Fragment>
+                        <SubNav>
+                            <ButtonGroup align="end">
+                                <Button
+                                    text="Open pinned"
+                                    style="hollow"
+                                    onClick={() => this.setState({rightPanelOpen: !this.state.rightPanelOpen})}
+                                />
+                                <Divider size="mini" />
+                                <ButtonGroup subgroup={true} spaces="no-space">
+                                    <Dropdown
+                                        items={[
+                                            {
+                                                type: 'group',
+                                                label: 'Chose a theme',
+                                                items: [
+                                                    'divider',
+                                                    {label: 'Light', onSelect: () => this.handleTheme('light-ui')},
+                                                    {label: 'Dark', onSelect: () => this.handleTheme('dark-ui')},
+                                                ],
+                                            },
+                                        ]}
+                                    >
+                                        <NavButton type="default" icon="adjust" onClick={() => false} />
+                                    </Dropdown>
+                                    <Tooltip text="Minimize" flow="left">
+                                        <NavButton
+                                            type="default"
+                                            icon="minimize"
+                                            iconSize="big"
+                                            text="Minimize"
+                                            onClick={() => false}
+                                        />
+                                    </Tooltip>
+                                    <Tooltip text="More actions" flow="left">
+                                        <NavButton
+                                            type="default"
+                                            icon="dots-vertical"
+                                            text="More actions"
+                                            onClick={() => false}
+                                        />
+                                    </Tooltip>
+                                    <Tooltip text="Send to / Publish" flow="left">
+                                        <NavButton
+                                            type="highlight"
+                                            icon="send-to"
+                                            iconSize="big"
+                                            text="Send to / Publish"
+                                            onClick={() => false}
+                                        />
+                                    </Tooltip>
+                                </ButtonGroup>
                             </ButtonGroup>
-                        </ButtonGroup>
-                    </SubNav>
+                        </SubNav>
+                        <SubNav color="base" className="px-2">
+                            <div className="sd-editor-toolbar__content">
+                                <dl>
+                                    <dt>Created</dt>
+                                    <dd>
+                                        <time title="July 29, 2021 3:58 PM">07/29</time>
+                                    </dd>
+                                    <dt>by</dt>
+                                    <dt>Nareg Asmarian</dt>
+                                </dl>
+                                <dl>
+                                    <dt>Modified</dt>
+                                    <dd>
+                                        <time title="July 29, 2021 3:58 PM">07/29</time>
+                                    </dd>
+                                </dl>
+                            </div>
+                            <ButtonGroup align="end">
+                                <IconButton icon="preview-mode" ariaValue="Print preview" onClick={() => false} />
+                                <IconButton icon="adjust" ariaValue="Toogle theme" onClick={() => false} />
+                                <IconButton icon="switches" ariaValue="Theme settings" onClick={() => false} />
+                            </ButtonGroup>
+                        </SubNav>
+                    </React.Fragment>
                 }
                 leftPanel={
                     <Nav.SideBarTabs
@@ -215,31 +240,6 @@ export class EditorTest extends React.Component<IProps, IState> {
                         headerPadding={{
                             top: 10,
                         }}
-                        toolBar={
-                            <React.Fragment>
-                                <div className="sd-editor-toolbar__content">
-                                    <dl>
-                                        <dt>Created</dt>
-                                        <dd>
-                                            <time title="July 29, 2021 3:58 PM">07/29</time>
-                                        </dd>
-                                        <dt>by</dt>
-                                        <dt>Nareg Asmarian</dt>
-                                    </dl>
-                                    <dl>
-                                        <dt>Modified</dt>
-                                        <dd>
-                                            <time title="July 29, 2021 3:58 PM">07/29</time>
-                                        </dd>
-                                    </dl>
-                                </div>
-                                <ButtonGroup align="end">
-                                    <IconButton icon="preview-mode" ariaValue="Print preview" onClick={() => false} />
-                                    <IconButton icon="adjust" ariaValue="Toogle theme" onClick={() => false} />
-                                    <IconButton icon="switches" ariaValue="Theme settings" onClick={() => false} />
-                                </ButtonGroup>
-                            </React.Fragment>
-                        }
                         authoringHeader={
                             <React.Fragment>
                                 <Form.FormGroup>

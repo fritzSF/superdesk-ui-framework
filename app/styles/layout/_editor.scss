@@ -11,6 +11,11 @@
 .sd-editor-grid__editor-subnav {
     grid-column: 1 / 6;
     grid-row: editorSubnav;
+
+    // The bars' shadows fall on the columns below: above the overlay panels (11), the side tabs
+    // bar (10) and the authoring header (2), and under `.sd-editor-grid__editor-overlay` (100).
+    position: relative;
+    z-index: 12;
 }
 
 .sd-editor-grid__sidebar-left {
@@ -19,7 +24,6 @@
     display: grid;
     grid-template-rows: 1fr;
     grid-template-columns: 1fr;
-    width: var(--sidebar-menu-width);
     overflow-y: auto;
 }
 
@@ -58,10 +62,14 @@
         max-height: 100%;
     }
 
-    // Only while open: closed, the box is 0 wide and would still draw a line.
+    // Only while open: closed, the box is 0 wide. Inset at the top and bottom like the floating tabs
+    // bar beside it, which already leaves the inline gap.
     &.sidetab-content-pinned--pinned,
     &.sidetab-content-pinned--open {
-        border-inline-start: 1px solid var(--color-line-x-light);
+        padding-block: var(--panel-floating-inset);
+
+        // keeps the editor's scrollbar off the panel
+        padding-inline-start: var(--panel-floating-inset);
     }
 }
 
@@ -76,7 +84,9 @@
     grid-template-rows: 1fr;
     width: 0;
     background-color: var(--color-surface-base);
-    z-index: 10;
+
+    // above the side tabs bar, whose background would otherwise cover the panel's end shadow
+    z-index: 11;
 
     .sidetabs-content-overlay__inner {
         opacity: 0;
@@ -89,10 +99,9 @@
         transition: width 0.2s ease-in-out, opacity 0.2s ease;
         box-shadow: none;
 
-        // The shadow is drawn here, so this box takes the panel's start corners, or the shadow
-        // outlines square corners around the rounded panel.
-        border-start-start-radius: var(--panel-floating-radius);
-        border-end-start-radius: var(--panel-floating-radius);
+        // The shadow is drawn here, so this box takes the panel's corners, or the shadow outlines
+        // square corners around the rounded panel.
+        border-radius: var(--panel-floating-radius);
         display: grid;
         grid-template-columns: 1fr;
         grid-template-rows: 1fr;
@@ -107,6 +116,8 @@
             width: auto;
             position: absolute;
             overflow: hidden;
+            // floats like the tabs bar beside it, which already leaves the inline gap
+            inset-block: var(--panel-floating-inset);
             inset-inline-end: 0;
 
             // Includes `--sd-shadow-outline`, a line that only shows in dark mode.
@@ -115,7 +126,7 @@
     }
 }
 
-// A side panel opened from the side tabs sits flush against the tabs bar, so it drops the
+// The box around a side panel opened from the side tabs places it, so the panel drops its own
 // floating inset.
 .sd-editor-grid__sidetabs-content-pinned,
 .sd-editor-grid__sidetabs-content-overlay .sidetabs-content-overlay__inner {
@@ -124,16 +135,16 @@
     }
 }
 
-// Pinned, the panel is a column of the editor, so it is square. Its edge is the border above.
+// Rounded like the overlay and the tabs bar, with a light line around it.
 .sd-editor-grid__sidetabs-content-pinned > .side-panel__container > .side-panel {
-    border-radius: 0;
+    border: 1px solid var(--color-line-x-light);
+    border-radius: var(--panel-floating-radius);
+
+    // The line is translucent. Kept off the panel's own background, it blends with the editor
+    // behind it, as it did when it was drawn on the column.
+    background-clip: padding-box;
 }
 
-// The overlay floats over the editor, so it keeps its rounded corners on the start side only.
-.sd-editor-grid__sidetabs-content-overlay .sidetabs-content-overlay__inner > .side-panel__container > .side-panel {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
-}
 
 .sd-editor-grid__sidetabs-bar {
     display: grid;
@@ -141,9 +152,8 @@
     grid-template-columns: 1fr;
     grid-column: sideTabsBar;
     grid-row: editorContent;
-    width: var(--sidebar-menu-width);
     overflow-y: auto;
-    z-index: 11;
+    z-index: 10;
 }
 
 .sd-editor-grid__editor-overlay {
@@ -399,9 +409,20 @@
     }
 }
 
+// The tab bars float like the side panels: inset from the editor's edges, rounded, and lighter
+// than a flush bar. The column grows by the inset, so the tabs keep their full size.
 .sd-editor-grid__sidetabs-bar,
 .sd-editor-grid__sidebar-left {
     position: relative;
+    box-sizing: border-box;
+    width: calc(var(--sidebar-menu-width) + 2 * var(--panel-floating-inset));
+    padding: var(--panel-floating-inset);
+    background-color: var(--color-surface-base);
+
+    > .sd-sidetab-menu {
+        background-color: var(--sidebar-menu-color-bg-1);
+        border-radius: var(--panel-floating-radius);
+    }
 
     ::-webkit-scrollbar {
         width: var(--scrollbar-size-compact);

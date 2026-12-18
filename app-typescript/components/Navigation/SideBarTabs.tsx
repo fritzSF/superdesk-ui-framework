@@ -38,6 +38,8 @@ export interface ISideBarTab {
     size: ILegacyIconSize; // defaults to 'small'
     tooltip?: string;
     badgeValue?: string;
+    /** Inert and dimmed, for example while its widget is pinned in its own panel. */
+    disabled?: boolean;
 }
 
 export class SideBarTabs extends React.PureComponent<IProps> {
@@ -75,7 +77,7 @@ export class SideBarTabs extends React.PureComponent<IProps> {
 
                             const button = (
                                 <button
-                                    disabled={this.props.disabled}
+                                    disabled={this.props.disabled || item.disabled}
                                     role="button"
                                     aria-label={item.tooltip}
                                     className={classNames('sd-sidetab-menu__btn', {

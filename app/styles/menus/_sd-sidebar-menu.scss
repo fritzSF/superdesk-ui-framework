@@ -271,15 +271,19 @@ i.sd-sidetab-menu__helper-icon {
 // A pinned widget has its own panel, so its tab is inert: dimmed and unclickable even when it is
 // also the open tab, which is the normal state right after pinning. Declared after the active
 // rule, and matching its `!important` on the icon, so the pinned treatment wins for a tab that is
-// both. Pinning exists only in the angular authoring sidebar; `SideBarTabs` has no equivalent.
-.pinned .sd-sidetab-menu__btn {
-	background: var(--color-surface-muted-translucent);
+// both. The angular sidebar marks it with `.pinned` on the list item; `SideBarTabs` disables the
+// button.
+.pinned .sd-sidetab-menu__btn,
+.sd-sidetab-menu__btn:disabled {
+	background: transparent;
+	opacity: 0.5;
 	pointer-events: none;
 
 	.sd-sidetab-menu__main-icon,
 	.sd-sidetab-menu__main-icon i {
-		// the sprite strokes with `currentColor` and the icon font inherits, so this reaches both
-		color: var(--color-text-subdued) !important;
+		// the idle colour, not the open tab's: the opacity alone does the dimming. The sprite strokes
+		// with `currentColor` and the icon font inherits, so this reaches both.
+		color: var(--color-text-muted) !important;
 	}
 }
 
