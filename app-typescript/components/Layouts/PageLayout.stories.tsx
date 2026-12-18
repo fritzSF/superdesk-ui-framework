@@ -54,7 +54,7 @@ const ThreePaneLayout = () => {
         <PageLayout
             fullHeight
             header={
-                <SubNav>
+                <SubNav boxed color="subdued" className="mb-0">
                     <ButtonGroup align="inline">
                         <NavButton
                             type="darker"
