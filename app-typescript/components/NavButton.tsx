@@ -26,6 +26,11 @@ interface IProps {
     'aria-expanded'?: boolean;
 }
 
+/**
+ * An action in a navigation bar, such as `SubNav`. Elsewhere use `Button` or `IconButton`.
+ * With an `icon`, `text` is also the tooltip, so always set it and don't add a `Tooltip`.
+ * Group several in a `ButtonGroup` with `spaces="no-space"`.
+ */
 export class NavButton extends React.PureComponent<IProps> {
     render() {
         const {icon, text} = this.props;

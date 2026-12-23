@@ -25,18 +25,33 @@ interface IPropsButton {
     onClick(event: React.MouseEvent<HTMLButtonElement, MouseEvent>): void;
 
     expand?: boolean;
+    /** Due to be removed. Don't set it in new code; `type` sets the look. */
     style?: 'filled' | 'hollow' | 'text-only'; // defaults to 'filled'
     shape?: 'square' | 'round'; // defaults to 'square'
     isLoading?: boolean;
     loadingLabel?: string;
+    /**
+     * Required with `iconOnly`, which shows no tooltip by itself. Also use it to spell out a shortened `text`,
+     * with the same wording in `ariaLabel`. Don't repeat a `text` that is already clear.
+     * A disabled button never shows its tooltip, so put the reason it's disabled in visible text.
+     */
     tooltip?: string;
     id?: string;
     theme?: 'light' | 'dark'; // defaults to 'light'
+    /**
+     * - `primary`: the most important action. One per view.
+     * - `secondary`: other important actions, often next to the primary one.
+     * - `tertiary`: optional or less important actions, such as Cancel, and buttons repeated in lists and cards.
+     *
+     * Always set one of these three, also for delete buttons: don't use `alert`.
+     * The other values will likely be deprecated.
+     */
     type?: 'primary' | 'secondary' | 'tertiary' | 'default' | 'success' | 'warning' | 'alert' | 'highlight';
     size?: TButtonSizeProp; // defaults to 'medium'; 24px / 32px / 40px
     textAlign?: 'start' | 'center' | 'end'; // defaults to 'center'
     children?: never;
     disabled?: boolean;
+    /** Only when an icon needs the weight of a button, such as a primary Send. Otherwise use `IconButton`. */
     iconOnly?: boolean;
     noMargin?: boolean;
     ariaLabel?: string;
@@ -61,6 +76,11 @@ const iconV2SizeMap: {[key in TButtonSize]: 'small' | 'medium'} = {
     large: 'medium',
 };
 
+/**
+ * An action with a text label. For an icon alone use `IconButton`; in a navigation bar use `NavButton`.
+ * Set `type` by importance. Name the action in `text`: "Delete profile", not "Yes" or "Submit".
+ * Put adjacent buttons in a `ButtonGroup`.
+ */
 export class Button extends React.PureComponent<IProps> {
     private renderIcon(size: TButtonSize) {
         if (this.props.isLoading) {

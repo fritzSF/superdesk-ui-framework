@@ -22,6 +22,11 @@ interface IProps {
     'data-test-value'?: string;
 }
 
+/**
+ * Turns a setting on or off, with immediate effect.
+ * For a choice that is confirmed or submitted later, use `Checkbox`. Group several in a `SwitchGroup`.
+ * Never pass an empty label: to hide it, set `label.hidden`.
+ */
 export class Switch extends React.PureComponent<IProps> {
     constructor(props: IProps) {
         super(props);

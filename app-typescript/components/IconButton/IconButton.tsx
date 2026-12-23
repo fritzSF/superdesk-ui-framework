@@ -69,6 +69,12 @@ function renderIcon(props: IProps, size: NonNullable<IIconV2Props['size']>): JSX
     return <Icon name={props.icon} size={getLegacyIconSize(size)} ariaHidden={true} />;
 }
 
+/**
+ * A familiar action in little space, such as a toolbar or a list row. If the icon needs explaining, use `Button`.
+ * `ariaValue` is also the tooltip, so don't add a `Tooltip`.
+ * Name the action and its object in it: "Delete item", not "Delete".
+ * Use a close icon to dismiss, clear or deselect, and a trash icon only to delete data.
+ */
 export const IconButton: React.FC<IProps> = (props) => {
     const size = normalizeSize(props.size);
 

@@ -14,6 +14,11 @@ interface IProps {
     tabindex?: number;
     onChange(nextValue: boolean): void;
 }
+/**
+ * A choice that is confirmed or submitted later, such as a form field or a bulk selection.
+ * For a setting that applies at once, use `Switch`. Group several in a `CheckGroup`.
+ * Never pass an empty label: to hide it, set `label.hidden`.
+ */
 export class Checkbox extends React.Component<IProps> {
     htmlId = nextId();
 
