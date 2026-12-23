@@ -1,9 +1,13 @@
 :root,
 [data-theme="light-ui"] {
     --splitter-color-border: var(--color-neutral-strong-default);
+    --splitter-color-border-hover: var(--color-interactive-highlight);
+    --splitter-color-border-active: var(--color-interactive-default);
 }
 
 [data-theme="dark-ui"],
 .dark-ui {
     --splitter-color-border: var(--color-line-strong);
+    --splitter-color-border-hover: var(--color-interactive-highlight);
+    --splitter-color-border-active: var(--color-interactive-default);
 }

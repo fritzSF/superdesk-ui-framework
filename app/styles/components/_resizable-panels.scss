@@ -1,13 +1,73 @@
+.resizable-panels__handle {
+    &:focus {
+        outline: none;
+    }
+
+    &.resizable-panels__handle--hidden {
+        display: none;
+    }
+}
+
+.resizable-panels__pane {
+    &.resizable-panels__pane--collapsed {
+        visibility: hidden;
+    }
+}
+
+// On only while a size changed by code is animating.
+.resizable-panels {
+    &.resizable-panels--animated > .resizable-panels__pane {
+        transition:
+            flex-grow var(--duration-medium) var(--easing-standard),
+            visibility var(--duration-medium);
+    }
+}
+
 .sd-resizable-panels__separator {
+    position: relative;
+    z-index: 1;
     background: var(--splitter-color-border);
+    transition: background-color var(--duration-fast) var(--easing-standard);
+
+    // Grab area. Keep in sync with HIT_AREA_MARGINS in ResizablePanels.tsx.
+    &::after {
+        content: '';
+        position: absolute;
+    }
 }
 
 .sd-resizable-panels__separator--horizontal {
     inline-size: 3px;
     block-size: 100%;
+
+    &::after {
+        inset-block: 0;
+        inset-inline: calc(var(--space-0-5) * -1);
+    }
 }
 
 .sd-resizable-panels__separator--vertical {
     inline-size: 100%;
     block-size: 3px;
+
+    &::after {
+        inset-block: calc(var(--space-0-5) * -1);
+        inset-inline: 0;
+    }
+}
+
+.resizable-panels__handle[data-resize-handle-state='hover'] > .sd-resizable-panels__separator {
+    background: var(--splitter-color-border-hover);
+}
+
+.resizable-panels__handle:focus-visible > .sd-resizable-panels__separator,
+.resizable-panels__handle[data-resize-handle-state='drag'] > .sd-resizable-panels__separator {
+    background: var(--splitter-color-border-active);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .resizable-panels.resizable-panels--animated > .resizable-panels__pane,
+    .sd-resizable-panels__separator {
+        transition: none;
+    }
 }

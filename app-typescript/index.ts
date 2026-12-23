@@ -142,6 +142,12 @@ export {ContentList, ContentListItem} from './components/Lists/ContentList';
 export {LoadMoreIndicator} from './components/Lists/LoadMoreIndicator';
 export {MultiSelect} from './components/MultiSelect';
 export {ResizablePanels} from './components/ResizablePanels';
+export type {
+    IPanelSize as IResizablePanelsPaneSize,
+    ISize as IResizablePanelsSize,
+    IResizablePanelsHandle,
+    IResizablePanelsSizes,
+} from './components/ResizablePanels';
 export {WithPopover} from './components/WithPopover';
 export {PopupPositioner, showPopup} from './components/ShowPopup';
 export {Spacer, SpacerBlock} from '@sourcefabric/common';
