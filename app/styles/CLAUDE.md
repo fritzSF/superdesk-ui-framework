@@ -99,8 +99,8 @@ Primitive Tokens  →  Semantic Tokens  →  Component Tokens
 ```
 
 - **Primitive tokens** are raw values (`--green-brier-500`, `--space-4`). Never use them directly in components.
-- **Semantic tokens** map primitives to meaningful roles and define themes (`--color-text-default`, `--color-interactive-hover`, `--radius-md`). Use these in components unless a component token exists.
-- **Component tokens** are scoped to a specific component and map to semantic tokens (`--button-color-bg-primary-hover`, `--button-padding-inline-lg`).
+- **Semantic tokens** map primitives to meaningful roles and define themes (`--color-text-default`, `--color-interactive-highlight`, `--radius-md`). Use these in components unless a component token exists.
+- **Component tokens** are scoped to a specific component and map to semantic tokens (`--input-color-bg-invalid-hover`, `--input-padding-inline-lg`).
 
 ---
 
@@ -112,9 +112,9 @@ Primitive Tokens  →  Semantic Tokens  →  Component Tokens
 | Primitive — color     | `--{name}-{shade}-{alpha}`                         | `--buoyant-grey-500-a24`                          |
 | Primitive — spacing   | `--space-{scale}`                                  | `--space-4`                                       |
 | Semantic              | `--{category}-{element/role/status}-{variant}`     | `--color-surface-base`, `--color-success-default` |
-| Component — color     | `--{component}-color-{property}-{variant}-{state}` | `--button-color-bg-primary-hover`                 |
-| Component — spacing   | `--{component}-{property}-{direction}-{size}`      | `--button-padding-inline-lg`                      |
-| Component — dimension | `--{component}-{property}-{size}`                  | `--button-height-lg`                              |
+| Component — color     | `--{component}-color-{property}-{variant}-{state}` | `--input-color-bg-invalid-hover`                  |
+| Component — spacing   | `--{component}-{property}-{direction}-{size}`      | `--input-padding-inline-lg`                       |
+| Component — dimension | `--{component}-{property}-{size}`                  | `--input-height-lg`                               |
 
 
 ## Key Rules
